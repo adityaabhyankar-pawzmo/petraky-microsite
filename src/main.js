@@ -1084,3 +1084,62 @@ function initTallyPopupLock() {
 }
 
 initTallyPopupLock();
+
+function initFaq() {
+  const list = document.querySelector(".faq-list");
+  if (!list) return;
+
+  const items = [...list.querySelectorAll(".faq-item")];
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const item of items) {
+    if (item.open) item.classList.add("is-open");
+  }
+  list.classList.add("is-ready");
+
+  for (const item of items) {
+    item.querySelector("summary").addEventListener("click", (event) => {
+      event.preventDefault();
+      if (item.classList.contains("is-open")) {
+        closeItem(item);
+        return;
+      }
+      for (const other of items) {
+        if (other !== item && other.classList.contains("is-open")) closeItem(other);
+      }
+      openItem(item);
+    });
+  }
+
+  function openItem(item) {
+    item.open = true;
+    const panel = item.querySelector(".faq-answer");
+    void panel.offsetHeight;
+    item.classList.add("is-open");
+  }
+
+  function closeItem(item) {
+    item.classList.remove("is-open");
+    const finish = () => {
+      if (!item.classList.contains("is-open")) item.open = false;
+    };
+    if (motionQuery.matches) {
+      finish();
+      return;
+    }
+    const panel = item.querySelector(".faq-answer");
+    const timer = window.setTimeout(() => {
+      panel.removeEventListener("transitionend", onEnd);
+      finish();
+    }, 500);
+    const onEnd = (event) => {
+      if (event.target !== panel) return;
+      window.clearTimeout(timer);
+      panel.removeEventListener("transitionend", onEnd);
+      finish();
+    };
+    panel.addEventListener("transitionend", onEnd);
+  }
+}
+
+initFaq();
