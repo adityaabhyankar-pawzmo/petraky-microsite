@@ -1143,3 +1143,99 @@ function initFaq() {
 }
 
 initFaq();
+
+/* Founding-member Tally popup + GA4 funnel. One opener for every CTA. */
+const TALLY_FORM_ID = "obq1Ne";
+const TALLY_SCRIPT_SRC = "https://tally.so/widgets/embed.js";
+
+function track(eventName, params) {
+  if (typeof window.gtag !== "function") return;
+  if (params) window.gtag("event", eventName, params);
+  else window.gtag("event", eventName);
+}
+
+function openFoundingPopup() {
+  if (typeof window.Tally === "undefined" || typeof window.Tally.openPopup !== "function") {
+    return false;
+  }
+  window.Tally.openPopup(TALLY_FORM_ID, {
+    overlay: true,
+    emoji: { animation: "none" },
+    onOpen() {
+      track("form_open");
+    },
+    onClose() {
+      track("form_close");
+    },
+    onPageView(page) {
+      track("form_step", { step: page });
+    },
+    onSubmit() {
+      track("founding_member_signup");
+    },
+  });
+  return true;
+}
+
+function tallyReady() {
+  return typeof window.Tally !== "undefined" && typeof window.Tally.openPopup === "function";
+}
+
+function whenTallyReady(onReady, onFail) {
+  if (tallyReady()) {
+    onReady();
+    return;
+  }
+  const script = document.querySelector(`script[src="${TALLY_SCRIPT_SRC}"]`);
+  if (!script) {
+    onFail();
+    return;
+  }
+  let settled = false;
+  const finish = (ok) => {
+    if (settled) return;
+    settled = true;
+    window.clearInterval(poll);
+    window.clearTimeout(giveUp);
+    if (ok) onReady();
+    else onFail();
+  };
+  script.addEventListener("load", () => finish(true), { once: true });
+  script.addEventListener("error", () => finish(false), { once: true });
+  const poll = window.setInterval(() => {
+    if (tallyReady()) finish(true);
+  }, 50);
+  const giveUp = window.setTimeout(() => finish(tallyReady()), 4000);
+}
+
+function initFoundingCtas() {
+  const links = document.querySelectorAll("[data-cta-location]");
+  for (const link of links) {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      const location = link.getAttribute("data-cta-location") || "unknown";
+      track("cta_click", { location });
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      if (openFoundingPopup()) {
+        event.preventDefault();
+        return;
+      }
+
+      const script = document.querySelector(`script[src="${TALLY_SCRIPT_SRC}"]`);
+      if (!script) return;
+
+      event.preventDefault();
+      whenTallyReady(
+        () => {
+          if (!openFoundingPopup()) window.location.assign(link.href);
+        },
+        () => {
+          window.location.assign(link.href);
+        },
+      );
+    });
+  }
+}
+
+initFoundingCtas();
