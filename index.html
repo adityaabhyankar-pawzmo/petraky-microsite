@@ -25,45 +25,7 @@
     />
     <link rel="stylesheet" href="src/style.css?v=190" />
   </head>
-  <body>
-    <div id="splash" class="splash" aria-hidden="false">
-      <div class="tv" id="tv">
-        <video
-          id="splash-video-bleed"
-          class="splash-video splash-video-bleed"
-          src="splash.mp4?v=5"
-          poster="poster.png?v=5"
-          muted
-          playsinline
-          preload="auto"
-          aria-hidden="true"
-          tabindex="-1"
-        ></video>
-        <video
-          id="splash-video"
-          class="splash-video"
-          src="splash.mp4?v=5"
-          poster="poster.png?v=5"
-          autoplay
-          muted
-          playsinline
-          preload="auto"
-        ></video>
-        <div class="tv-grain"></div>
-        <div class="tv-scanlines"></div>
-        <div class="tv-vignette"></div>
-      </div>
-      <img
-        class="splash-logo"
-        src="assets/splash-logo.png?v=1"
-        alt="Petraky — A society built for dogs"
-        width="558"
-        height="208"
-      />
-      <div class="tv-flash" id="tv-flash"></div>
-      <button class="splash-skip" id="skip" type="button">Skip</button>
-    </div>
-
+  <body class="is-live">
     <main id="site" class="site">
       <header class="nav">
         <a class="nav-logo" href="#site" aria-label="Petraky">
@@ -690,7 +652,7 @@
       </footer>
     </main>
 
-    <script type="module" src="src/main.js?v=90"></script>
+    <script type="module" src="src/main.js?v=91"></script>
     <script async src="https://tally.so/widgets/embed.js"></script>
   </body>
 </html>

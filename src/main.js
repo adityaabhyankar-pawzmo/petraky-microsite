@@ -189,6 +189,9 @@ function initTickerMotion() {
 
 initTickers();
 
+if (!splash || !video || !skip) {
+  revealSite();
+} else {
 function endSplash() {
   if (exiting) return;
   exiting = true;
@@ -293,6 +296,7 @@ window.addEventListener("keydown", (event) => {
     }
   }
 });
+}
 
 function initDayCarousel() {
   const section = document.querySelector(".day");
