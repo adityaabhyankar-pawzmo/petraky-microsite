@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Assets are cached for 1 year. When you change any file in /assets or /src, bump its ?v= number wherever it's referenced. -->
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
@@ -23,17 +24,17 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,200..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="src/style.css?v=190" />
+    <link rel="stylesheet" href="src/style.css?v=191" />
   </head>
   <body class="is-live">
     <main id="site" class="site">
       <header class="nav">
         <a class="nav-logo" href="#site" aria-label="Petraky">
           <img
-            src="assets/petraky-logo.png?v=1"
+            src="assets/petraky-logo.webp?v=2"
             alt=""
-            width="382"
-            height="84"
+            width="240"
+            height="53"
           />
         </a>
         <a
@@ -45,7 +46,12 @@
 
       <section class="hero">
         <div class="hero-media" aria-hidden="true">
-          <img src="assets/hero-banner.jpg" alt="" />
+          <img
+            src="assets/hero-banner.jpg?v=1"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
         <div class="hero-copy">
           <h1 class="hero-headline">
@@ -63,7 +69,7 @@
               data-cta-location="hero"
             >Be a founding member</a>
             <p class="cta-note">
-              <img src="assets/clock.svg" alt="" width="16" height="16" />
+              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" />
               Limited to 100 dog parents
             </p>
           </div>
@@ -99,10 +105,12 @@
                       <div class="viz-pill-fill">
                         <img
                           class="viz-sun"
-                          src="assets/sun-outline.svg"
+                          src="assets/sun-outline.svg?v=1"
                           alt=""
                           width="28"
                           height="28"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                     </div>
@@ -333,10 +341,12 @@
               <article class="perk">
                 <div class="perk-icon perk-icon--gift">
                   <img
-                    src="assets/perk-free-to-use.png"
+                    src="assets/perk-free-to-use.webp?v=2"
                     alt=""
                     width="100"
                     height="100"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div class="perk-copy">
@@ -347,10 +357,12 @@
               <article class="perk">
                 <div class="perk-icon perk-icon--wear">
                   <img
-                    src="assets/perk-wear-track.png"
+                    src="assets/perk-wear-track.webp?v=2"
                     alt=""
                     width="100"
                     height="100"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div class="perk-copy">
@@ -363,10 +375,12 @@
               <article class="perk">
                 <div class="perk-icon perk-icon--chat">
                   <img
-                    src="assets/perk-tell-truth.png"
+                    src="assets/perk-tell-truth.webp?v=2"
                     alt=""
                     width="100"
                     height="100"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span class="perk-chat-dots" aria-hidden="true">
                     <span></span>
@@ -385,10 +399,12 @@
               <article class="perk">
                 <div class="perk-icon perk-icon--tag">
                   <img
-                    src="assets/perk-get-rewarded.png"
+                    src="assets/perk-get-rewarded.webp?v=2"
                     alt=""
                     width="100"
                     height="100"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div class="perk-copy">
@@ -407,7 +423,7 @@
               data-cta-location="founding"
             >Be a founding member</a>
             <p class="cta-note">
-              <img src="assets/clock.svg" alt="" width="16" height="16" />
+              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
               Limited to 100 dog parents
             </p>
           </div>
@@ -439,7 +455,7 @@
               data-cta-location="note"
             >Be a founding member</a>
             <p class="cta-note">
-              <img src="assets/clock.svg" alt="" width="16" height="16" />
+              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
               Limited to 100 dog parents
             </p>
           </div>
@@ -454,7 +470,14 @@
           <div class="note-rule"></div>
           <div class="note-team">
             <div class="note-avatar">
-              <img src="assets/petraky-team.png" alt="" width="80" height="80" />
+              <img
+                src="assets/petraky-team.webp?v=2"
+                alt=""
+                width="80"
+                height="80"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="note-team-copy">
               <strong>Petraky team</strong>
@@ -482,7 +505,7 @@
             data-cta-location="note"
           >Be a founding member</a>
           <p class="cta-note">
-            <img src="assets/clock.svg" alt="" width="16" height="16" />
+            <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
             Limited to 100 dog parents
           </p>
         </div>
@@ -652,7 +675,7 @@
       </footer>
     </main>
 
-    <script type="module" src="src/main.js?v=91"></script>
+    <script type="module" src="src/main.js?v=92"></script>
     <script async src="https://tally.so/widgets/embed.js"></script>
   </body>
 </html>

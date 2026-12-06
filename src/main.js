@@ -1,51 +1,4 @@
-const splash = document.querySelector("#splash");
-const video = document.querySelector("#splash-video");
-const videoBleed = document.querySelector("#splash-video-bleed");
-const skip = document.querySelector("#skip");
 const site = document.querySelector("#site");
-const mobileSplash = window.matchMedia("(max-width: 767px)");
-
-const CRT_MS = 1200;
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let exiting = false;
-
-function pauseSplashVideos() {
-  try {
-    video.pause();
-  } catch {
-    /* ignore */
-  }
-  try {
-    videoBleed?.pause();
-  } catch {
-    /* ignore */
-  }
-}
-
-function syncBleed() {
-  if (!videoBleed || !mobileSplash.matches) {
-    try {
-      videoBleed?.pause();
-    } catch {
-      /* ignore */
-    }
-    return;
-  }
-  try {
-    if (Math.abs(videoBleed.currentTime - video.currentTime) > 0.3) {
-      videoBleed.currentTime = video.currentTime;
-    }
-  } catch {
-    /* ignore */
-  }
-}
-
-/* Splash video uses object-fit: cover; no mobile letterbox scale needed. */
-function updateSplashFrame() {
-  if (!video) return;
-  video.style.transform = "";
-}
 
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -75,6 +28,8 @@ function revealSite() {
   window.dispatchEvent(new Event("resize"));
 }
 
+revealSite();
+
 function initTickers() {
   const phrases = [
     "A society built for DOGS",
@@ -86,7 +41,7 @@ function initTickers() {
   ];
   const dog = `
     <span class="ticker-dog">
-      <img src="assets/ticker-dog.png?v=1" alt="" width="28" height="28" />
+      <img src="assets/ticker-dog.png?v=1" alt="" width="28" height="28" loading="lazy" decoding="async" />
     </span>`;
   const set = `<div class="ticker-set">${phrases
     .map((text) => `<span class="ticker-copy">${text}</span>${dog}`)
@@ -189,114 +144,6 @@ function initTickerMotion() {
 
 initTickers();
 
-if (!splash || !video || !skip) {
-  revealSite();
-} else {
-function endSplash() {
-  if (exiting) return;
-  exiting = true;
-
-  skip.setAttribute("disabled", "true");
-  splash.classList.add("is-off");
-  splash.setAttribute("aria-hidden", "true");
-  pauseSplashVideos();
-
-  const delay = reducedMotion ? 80 : CRT_MS;
-
-  window.setTimeout(() => {
-    splash.classList.add("is-gone");
-    resetToTop();
-    revealSite();
-    window.requestAnimationFrame(() => {
-      resetToTop();
-    });
-  }, delay);
-}
-
-async function startSplash() {
-  video.muted = true;
-  video.playsInline = true;
-  if (videoBleed) {
-    videoBleed.muted = true;
-    videoBleed.playsInline = true;
-    videoBleed.loop = true;
-  }
-  updateSplashFrame();
-
-  const tryPlay = async () => {
-    try {
-      await video.play();
-      if (!video.paused) {
-        syncBleed();
-        if (videoBleed && mobileSplash.matches) {
-          try {
-            await videoBleed.play();
-          } catch {
-            /* ignore */
-          }
-        }
-        return true;
-      }
-      return false;
-    } catch {
-      return false;
-    }
-  };
-
-  if (await tryPlay()) return;
-
-  const resume = async () => {
-    await tryPlay();
-  };
-
-  splash.addEventListener("pointerdown", resume);
-  window.addEventListener("pointerdown", resume, { once: true });
-
-  const poll = window.setInterval(async () => {
-    if (exiting || !video.paused) {
-      window.clearInterval(poll);
-      return;
-    }
-    await tryPlay();
-  }, 400);
-}
-
-video.addEventListener("ended", endSplash);
-video.addEventListener("error", endSplash);
-video.addEventListener("timeupdate", syncBleed);
-video.addEventListener("loadedmetadata", updateSplashFrame);
-window.addEventListener("resize", updateSplashFrame);
-mobileSplash.addEventListener("change", () => {
-  updateSplashFrame();
-  if (exiting) return;
-  if (mobileSplash.matches && !video.paused) {
-    syncBleed();
-    videoBleed?.play().catch(() => {});
-  } else {
-    videoBleed?.pause();
-  }
-});
-skip.addEventListener("click", endSplash);
-window.setTimeout(() => {
-  if (!exiting && video.paused) endSplash();
-}, 12000);
-
-if (video.readyState >= 2) {
-  startSplash();
-} else {
-  video.addEventListener("canplay", startSplash, { once: true });
-  video.addEventListener("loadeddata", startSplash, { once: true });
-}
-
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
-    if (!exiting) {
-      event.preventDefault();
-      endSplash();
-    }
-  }
-});
-}
 
 function initDayCarousel() {
   const section = document.querySelector(".day");
@@ -566,17 +413,7 @@ function initHeroHeadline() {
     schedule();
   }
 
-  if (!splash || splash.classList.contains("is-gone")) {
-    start();
-  } else {
-    const observer = new MutationObserver(() => {
-      if (splash.classList.contains("is-gone")) {
-        observer.disconnect();
-        start();
-      }
-    });
-    observer.observe(splash, { attributes: true, attributeFilter: ["class"] });
-  }
+  start();
 }
 
 initHeroHeadline();
@@ -1025,19 +862,7 @@ function initProcessStats() {
     tryPlay();
   }
 
-  const splashEl = document.querySelector("#splash");
-  if (!splashEl || splashEl.classList.contains("is-gone") || document.body.classList.contains("is-live")) {
-    watch();
-  } else {
-    const splashWatch = new MutationObserver(() => {
-      if (splashEl.classList.contains("is-gone") || document.body.classList.contains("is-live")) {
-        splashWatch.disconnect();
-        watch();
-      }
-    });
-    splashWatch.observe(splashEl, { attributes: true, attributeFilter: ["class"] });
-    splashWatch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  }
+  watch();
 }
 
 initProcessStats();
