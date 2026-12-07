@@ -73,7 +73,7 @@ body.is-live {
 .ticker {
   height: 32px;
   overflow: hidden;
-  background: #fff;
+  background: #f8f7f4;
   color: #0f1217;
 }
 
@@ -2154,6 +2154,10 @@ body.is-live {
     --section-pad-x: 64px;
     --section-pad-y: 96px;
     --day-gutter: 64px;
+  }
+
+  .ticker:not(.ticker-bottom) {
+    background: #fff;
   }
 
   .day {
