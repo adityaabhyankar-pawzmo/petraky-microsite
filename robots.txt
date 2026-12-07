@@ -1,0 +1,10 @@
+# Public pages stay crawlable. OAI-SearchBot is ChatGPT Search.
+# https://developers.openai.com/api/docs/bots
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.petraky.com/sitemap.xml
