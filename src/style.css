@@ -435,6 +435,10 @@ body.is-live {
   color: #5c5b57;
 }
 
+.day .cta-perks {
+  justify-content: center;
+}
+
 .hero-spots {
   order: 5;
   display: flex;
@@ -650,8 +654,10 @@ body.is-live {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  align-items: center;
   gap: 12px;
   padding: 0 var(--day-gutter);
+  text-align: center;
 }
 
 .day h2 {
@@ -675,12 +681,12 @@ body.is-live {
 }
 
 .day .cta-block {
-  align-self: flex-start;
+  align-self: center;
+  align-items: center;
   flex-shrink: 0;
   width: max-content;
   max-width: calc(100% - (2 * var(--day-gutter)));
-  margin-top: 16px;
-  margin-left: var(--day-gutter);
+  margin-top: 0;
 }
 
 .day-viewport {
@@ -713,6 +719,22 @@ body.is-live {
   gap: 16px;
   width: 328px;
   scroll-snap-align: start;
+}
+
+.day-photo {
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 358 / 300;
+  border-radius: 14.659px;
+  background: #f3efe6;
+}
+
+.day-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .viz {
@@ -1049,6 +1071,13 @@ body.is-live {
   margin: 0 auto;
 }
 
+.day-card p.day-card-kicker {
+  color: #618a00;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
 .day-card h3 {
   margin: 0;
   color: #262626;
@@ -1076,12 +1105,16 @@ body.is-live {
   gap: 28px;
   width: 100%;
   max-width: 1080px;
+  margin-inline: auto;
 }
 
 .process-intro {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
+  width: 100%;
+  text-align: center;
 }
 
 .process h2 {
@@ -1104,7 +1137,7 @@ body.is-live {
 
 .process-intro p {
   max-width: 36rem;
-  margin: 0;
+  margin: 0 auto;
   color: #5c5b57;
   font-size: 16px;
   font-weight: 400;
@@ -2031,34 +2064,41 @@ body.is-live {
   }
 
   .day-pin {
-    position: sticky;
-    top: var(--nav-height);
-    z-index: 1;
-    justify-content: center;
+    position: static;
+    height: auto;
     gap: 32px;
-    height: calc(100dvh - var(--nav-height));
     padding: 48px 0;
-    touch-action: pan-y;
   }
 
   .day-viewport {
-    overflow: hidden;
-    overflow-x: hidden;
-    scroll-snap-type: none;
-    scroll-padding-inline: 0;
-    overscroll-behavior-x: auto;
-    -webkit-overflow-scrolling: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--day-gutter);
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c8c4bc transparent;
+  }
+
+  .day-viewport::-webkit-scrollbar {
+    display: block;
+    height: 8px;
+  }
+
+  .day-viewport::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #c8c4bc;
   }
 
   .day-scroller {
     gap: 24px;
-    will-change: transform;
   }
 
   .day-card {
-    flex-basis: 358px;
-    width: 358px;
-    scroll-snap-align: none;
+    flex: 0 0 300px;
+    width: 300px;
+    scroll-snap-align: start;
   }
 
   .day h2 {
@@ -2088,12 +2128,18 @@ body.is-live {
     font-size: 44px;
   }
 
+  .day-photo,
   .viz {
     border-radius: 16px;
   }
 
+  .day-card p.day-card-kicker {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
   .day-card-copy {
-    width: 318px;
+    width: min(318px, calc(100% - 10px));
   }
 
   .day-card h3 {
@@ -2119,19 +2165,6 @@ body.is-live {
     gap: 40px;
     padding: 64px 0;
     background: #fff;
-  }
-
-  .day-scroller {
-    gap: 40px;
-  }
-
-  .day-card {
-    flex-basis: 358px;
-    width: 358px;
-  }
-
-  .day-card-copy {
-    width: 318px;
   }
 
   .day-card h3 {
@@ -2281,17 +2314,35 @@ body.is-live {
     max-width: 1200px;
   }
 
+}
+
+@media (min-width: 1400px) {
   .day {
-    --day-gutter: 120px;
+    --day-gutter: 64px;
+  }
+
+  .day-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+  }
+
+  .day-viewport::-webkit-scrollbar {
+    display: none;
   }
 
   .day-scroller {
-    gap: 40px;
+    gap: 24px;
+    width: 100%;
   }
 
   .day-card {
-    flex-basis: 358px;
-    width: 358px;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 358px;
+    scroll-snap-align: none;
   }
 }
 
@@ -2446,13 +2497,6 @@ body.is-live {
 
 }
 
-
-@media (max-height: 860px) and (min-width: 700px) {
-  .day-pin {
-    gap: 16px;
-    padding: 24px 0 28px;
-  }
-}
 
 @media (max-height: 500px) and (orientation: landscape) {
   .hero-carousel {

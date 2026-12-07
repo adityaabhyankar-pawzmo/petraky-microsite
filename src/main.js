@@ -147,32 +147,19 @@ initTickers();
 
 function initDayCarousel() {
   const section = document.querySelector(".day");
-  const pin = document.querySelector(".day-pin");
   const viewport = document.querySelector(".day-viewport");
   const track = document.querySelector(".day-scroller");
-  if (!section || !pin || !viewport || !track) return;
+  if (!section || !viewport || !track) return;
 
   const cards = [...track.querySelectorAll(".day-card")];
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  /* Sticky scrub from tablet/desktop up; phones keep the swipe carousel. */
-  const pinQuery = window.matchMedia("(min-width: 700px)");
-  const landscapeQuery = window.matchMedia(
-    "(max-height: 500px) and (orientation: landscape)"
-  );
-  let overflow = 0;
-  let running = false;
   let playedThrough = -1;
-  let pinMode = false;
+  let rowFitted = null;
 
   function navHeight() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue(
       "--nav-height"
     );
     return Number.parseFloat(raw) || 56;
-  }
-
-  function shouldPin() {
-    return pinQuery.matches && !motionQuery.matches && !landscapeQuery.matches;
   }
 
   function resetPlayed() {
@@ -189,68 +176,17 @@ function initDayCarousel() {
     playedThrough = next;
   }
 
-  function focusedIndex(progress) {
-    if (!cards.length) return 0;
-    return Math.round(progress * (cards.length - 1));
-  }
-
-  function measure() {
-    const nextPin = shouldPin();
-    if (nextPin !== pinMode) {
-      resetPlayed();
-      pinMode = nextPin;
-    }
-
-    if (!pinMode) {
-      overflow = 0;
-      section.style.height = "";
-      track.style.transform = "";
-      onViewportScroll();
-      return;
-    }
-
-    const previous = track.style.transform;
-    track.style.transform = "translate3d(0,0,0)";
-    overflow = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    track.style.transform = previous;
-
-    const steps = Math.max(cards.length - 1, 1);
-    const travel = Math.max(
-      overflow > 0 ? Math.round(overflow * 1.2) : 0,
-      Math.round(steps * window.innerHeight * 0.7)
-    );
-
-    section.style.height = `${pin.offsetHeight + travel}px`;
-  }
-
-  function update() {
-    if (!pinMode) return;
-
-    overflow = Math.max(0, track.scrollWidth - viewport.clientWidth);
-
-    const travelPx = Math.max(1, section.offsetHeight - pin.offsetHeight);
-    const scrolled = navHeight() - section.getBoundingClientRect().top;
-    const progress = Math.min(1, Math.max(0, scrolled / travelPx));
-
-    if (overflow > 0) {
-      track.style.transform = `translate3d(${-progress * overflow}px,0,0)`;
-    } else {
-      track.style.transform = "translate3d(0,0,0)";
-    }
-
-    if (cardsInView()) {
-      markPlayedThrough(focusedIndex(progress));
-    }
-  }
-
   function cardsInView() {
     const rect = viewport.getBoundingClientRect();
     const top = navHeight();
     return rect.bottom > top && rect.top < window.innerHeight;
   }
 
-  function onViewportScroll() {
-    if (pinMode) return;
+  function rowFits() {
+    return track.scrollWidth <= viewport.clientWidth + 1;
+  }
+
+  function focusedIndex() {
     const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
     let best = 0;
     let bestDist = Infinity;
@@ -263,42 +199,32 @@ function initDayCarousel() {
         best = i;
       }
     }
-    markPlayedThrough(best);
+    return best;
   }
 
-  function loop() {
-    if (!running) return;
-    update();
-    window.requestAnimationFrame(loop);
+  function syncPlayed() {
+    section.style.height = "";
+    track.style.transform = "";
+
+    const fitted = rowFits();
+    if (fitted !== rowFitted) {
+      resetPlayed();
+      rowFitted = fitted;
+    }
+
+    if (!cardsInView()) return;
+    markPlayedThrough(fitted ? cards.length - 1 : focusedIndex());
   }
 
-  function startLoop() {
-    if (running) return;
-    running = true;
-    window.requestAnimationFrame(loop);
-  }
+  syncPlayed();
 
-  function onResize() {
-    measure();
-    update();
-  }
-
-  pinMode = shouldPin();
-  measure();
-  update();
-  startLoop();
-
-  window.addEventListener("scroll", update, { passive: true });
-  document.addEventListener("scroll", update, { passive: true, capture: true });
-  window.addEventListener("resize", onResize);
-  window.visualViewport?.addEventListener("resize", onResize);
-  motionQuery.addEventListener("change", onResize);
-  pinQuery.addEventListener("change", onResize);
-  landscapeQuery.addEventListener("change", onResize);
-  viewport.addEventListener("scroll", onViewportScroll, { passive: true });
+  window.addEventListener("scroll", syncPlayed, { passive: true });
+  window.addEventListener("resize", syncPlayed);
+  window.visualViewport?.addEventListener("resize", syncPlayed);
+  viewport.addEventListener("scroll", syncPlayed, { passive: true });
 
   if (document.fonts?.ready) {
-    document.fonts.ready.then(onResize);
+    document.fonts.ready.then(syncPlayed);
   }
 }
 
