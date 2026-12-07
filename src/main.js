@@ -633,12 +633,17 @@ function initParallax() {
 
 initParallax();
 
-function initHeroDogFrame() {
-  const img = document.querySelector(".hero-dog");
-  if (!img) return;
+function initHeroCarousel() {
+  const visual = document.querySelector(".hero-visual");
+  const track = visual?.querySelector(".hero-track");
+  const slides = visual ? [...visual.querySelectorAll(".hero-slide")] : [];
+  const images = visual ? [...visual.querySelectorAll(".hero-dog")] : [];
+  if (!visual || !track || !slides.length) return;
 
-  const focusX = 270 / 1024;
-  const focusY = 150 / 576;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const interval = 5000;
+  let index = 0;
+  let timer = 0;
 
   function align(container, scaled, focus) {
     if (Math.abs(scaled - container) < 1) return 50;
@@ -646,12 +651,48 @@ function initHeroDogFrame() {
     return Math.min(100, Math.max(0, position * 100));
   }
 
-  function frame() {
-    const width = img.clientWidth;
-    const height = img.clientHeight;
-    const naturalWidth = img.naturalWidth || 1024;
-    const naturalHeight = img.naturalHeight || 576;
-    if (!width || !height) return;
+  function frame(img) {
+    const box = img.parentElement;
+    const width = box?.clientWidth || 0;
+    const height = box?.clientHeight || 0;
+    const naturalWidth = img.naturalWidth || Number(img.getAttribute("width")) || 0;
+    const naturalHeight = img.naturalHeight || Number(img.getAttribute("height")) || 0;
+    const focusX = Number(img.dataset.focusX);
+    const focusY = Number(img.dataset.focusY);
+    if (!width || !height || !naturalWidth || !naturalHeight) return;
+    if (!Number.isFinite(focusX) || !Number.isFinite(focusY)) return;
+
+    const zoom = Number(img.dataset.zoom);
+    if (zoom > 1) {
+      const cover = Math.max(width / naturalWidth, height / naturalHeight);
+      const subjectTop = Number(img.dataset.subjectTop);
+      const subjectBottom = Number(img.dataset.subjectBottom);
+      const subjectLeft = Number(img.dataset.subjectLeft);
+      const subjectRight = Number(img.dataset.subjectRight);
+      let scale = cover * zoom;
+      if (
+        [subjectTop, subjectBottom, subjectLeft, subjectRight].every(Number.isFinite) &&
+        subjectBottom > subjectTop &&
+        subjectRight > subjectLeft
+      ) {
+        const fit = Math.min(
+          height / ((subjectBottom - subjectTop) * naturalHeight),
+          width / ((subjectRight - subjectLeft) * naturalWidth)
+        );
+        if (fit >= cover) scale = Math.min(scale, fit);
+        else scale = cover;
+      }
+
+      const renderedW = naturalWidth * scale;
+      const renderedH = naturalHeight * scale;
+      const left = Math.min(0, Math.max(width - renderedW, width / 2 - focusX * renderedW));
+      const top = Math.min(0, Math.max(height - renderedH, height / 2 - focusY * renderedH));
+      img.style.width = `${renderedW}px`;
+      img.style.height = `${renderedH}px`;
+      img.style.left = `${left}px`;
+      img.style.top = `${top}px`;
+      return;
+    }
 
     const scale = Math.max(width / naturalWidth, height / naturalHeight);
     const x = align(width, naturalWidth * scale, focusX);
@@ -659,16 +700,54 @@ function initHeroDogFrame() {
     img.style.objectPosition = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
   }
 
-  if (img.complete && img.naturalWidth) frame();
-  else img.addEventListener("load", frame, { once: true });
+  function frameAll() {
+    images.forEach(frame);
+  }
+
+  images.forEach((img) => {
+    if (img.complete && img.naturalWidth) frame(img);
+    else img.addEventListener("load", () => frame(img), { once: true });
+  });
 
   if (typeof ResizeObserver === "function") {
-    new ResizeObserver(frame).observe(img);
+    new ResizeObserver(frameAll).observe(visual);
   }
-  window.addEventListener("resize", frame);
+  window.addEventListener("resize", frameAll);
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+    slides.forEach((slide, i) => {
+      slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+    });
+  }
+
+  function stop() {
+    window.clearInterval(timer);
+    timer = 0;
+  }
+
+  function start() {
+    stop();
+    if (slides.length < 2 || document.hidden) return;
+    timer = window.setInterval(() => show(index + 1), interval);
+  }
+
+  slides.forEach((slide, i) => {
+    slide.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+  });
+
+  visual.addEventListener("pointerenter", stop);
+  visual.addEventListener("pointerleave", start);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  motionQuery.addEventListener("change", start);
+  start();
 }
 
-initHeroDogFrame();
+initHeroCarousel();
 
 function initPerkMotion() {
   const section = document.querySelector("#founding");

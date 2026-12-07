@@ -17,6 +17,19 @@
     />
     <title>Petraky — A society built for dogs</title>
     <meta name="description" content="Petraky — a society built for dogs." />
+    <meta property="og:title" content="Petraky — A society built for dogs" />
+    <meta property="og:description" content="Petraky — a society built for dogs." />
+    <meta property="og:url" content="https://www.petraky.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.petraky.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Petraky logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Petraky — A society built for dogs" />
+    <meta name="twitter:description" content="Petraky — a society built for dogs." />
+    <meta name="twitter:image" content="https://www.petraky.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Petraky logo" />
     <link rel="icon" type="image/png" href="favicon.png?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +37,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:ital,opsz,wdth,wght@0,12..96,100,200..800;1,12..96,100,200..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="src/style.css?v=204" />
+    <link rel="stylesheet" href="src/style.css?v=207" />
   </head>
   <body class="is-live">
     <main id="site" class="site">
@@ -93,19 +106,49 @@
             </div>
           </div>
           <figure class="hero-visual">
-            <img
-              class="hero-dog"
-              src="assets/hero-dog.jpg?v=1"
-              alt="Beagle wearing a green smart collar"
-              width="1024"
-              height="576"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <div class="hero-stat">
-              <p class="hero-stat-time">Yesterday, 10:04 AM</p>
-              <p class="hero-stat-main">2.3 km walked</p>
-              <p class="hero-stat-goal">42% of daily goal</p>
+            <div class="hero-carousel">
+              <div class="hero-track">
+                <div class="hero-slide">
+                  <img
+                    class="hero-dog"
+                    src="assets/hero-dog.jpg?v=1"
+                    alt="Beagle wearing a green smart collar"
+                    width="1024"
+                    height="576"
+                    fetchpriority="high"
+                    decoding="async"
+                    data-focus-x="0.264"
+                    data-focus-y="0.260"
+                  />
+                  <div class="hero-stat">
+                    <p class="hero-stat-time">Yesterday, 10:04 AM</p>
+                    <p class="hero-stat-main">2.3 km walked</p>
+                    <p class="hero-stat-goal">42% of daily goal</p>
+                  </div>
+                </div>
+                <div class="hero-slide">
+                  <img
+                    class="hero-dog"
+                    src="assets/hero-duke.jpg?v=2"
+                    alt="Golden retriever named Duke wearing a green collar"
+                    width="768"
+                    height="1024"
+                    decoding="async"
+                    data-focus-x="0.50"
+                    data-focus-y="0.62"
+                    data-zoom="1.18"
+                    data-subject-top="0.30"
+                    data-subject-bottom="0.99"
+                    data-subject-left="0.24"
+                    data-subject-right="0.76"
+                  />
+                  <div class="hero-stat">
+                    <p class="hero-stat-time">Duke · Today</p>
+                    <p class="hero-stat-main">Goal hit!</p>
+                    <p class="hero-stat-goal">100% of daily goal</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </figure>
         </div>
@@ -788,7 +831,7 @@
       </footer>
     </main>
 
-    <script type="module" src="src/main.js?v=94"></script>
+    <script type="module" src="src/main.js?v=97"></script>
     <script async src="https://tally.so/widgets/embed.js"></script>
   </body>
 </html>
