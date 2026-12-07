@@ -570,6 +570,7 @@ function initParallax() {
   const desktopQuery = window.matchMedia("(min-width: 1024px)");
   const hero = document.querySelector(".hero");
   const heroImg = document.querySelector(".hero-media img");
+  if (!heroImg) return;
 
   function inView(el, pad = 120) {
     if (!el) return false;
@@ -631,6 +632,43 @@ function initParallax() {
 }
 
 initParallax();
+
+function initHeroDogFrame() {
+  const img = document.querySelector(".hero-dog");
+  if (!img) return;
+
+  const focusX = 270 / 1024;
+  const focusY = 150 / 576;
+
+  function align(container, scaled, focus) {
+    if (Math.abs(scaled - container) < 1) return 50;
+    const position = (container / 2 - focus * scaled) / (container - scaled);
+    return Math.min(100, Math.max(0, position * 100));
+  }
+
+  function frame() {
+    const width = img.clientWidth;
+    const height = img.clientHeight;
+    const naturalWidth = img.naturalWidth || 1024;
+    const naturalHeight = img.naturalHeight || 576;
+    if (!width || !height) return;
+
+    const scale = Math.max(width / naturalWidth, height / naturalHeight);
+    const x = align(width, naturalWidth * scale, focusX);
+    const y = align(height, naturalHeight * scale, focusY);
+    img.style.objectPosition = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+  }
+
+  if (img.complete && img.naturalWidth) frame();
+  else img.addEventListener("load", frame, { once: true });
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(frame).observe(img);
+  }
+  window.addEventListener("resize", frame);
+}
+
+initHeroDogFrame();
 
 function initPerkMotion() {
   const section = document.querySelector("#founding");

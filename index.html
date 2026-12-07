@@ -21,10 +21,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:ital,opsz,wdth,wght@0,12..96,100,200..800;1,12..96,100,200..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="src/style.css?v=191" />
+    <link rel="stylesheet" href="src/style.css?v=202" />
   </head>
   <body class="is-live">
     <main id="site" class="site">
@@ -45,34 +45,69 @@
       </header>
 
       <section class="hero">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            src="assets/hero-banner.jpg?v=1"
-            alt=""
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-        <div class="hero-copy">
-          <h1 class="hero-headline">
-            <span class="hero-headline-line is-in">Leo <span class="hero-accent">walked 2.3&nbsp;km</span> this morning.</span>
-            <span class="hero-headline-line" aria-hidden="true"></span>
-          </h1>
-          <p class="hero-lede">
-            A smart collar that tracks their activity, rest, and sleep.
-            <span class="hero-lede-rest">You see it all on your phone.</span>
-          </p>
-          <div class="cta-block">
-            <a
-              class="cta"
-              href="https://tally.so/r/obq1Ne"
-              data-cta-location="hero"
-            >Be a founding member</a>
-            <p class="cta-note">
-              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" />
-              Limited to 100 dog parents
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">Founding member program</p>
+            <h1 class="hero-headline">
+              Know what your dog <em class="hero-accent">really</em> does all day.
+            </h1>
+            <p class="hero-lede">
+              A smart collar that <strong>tracks activity, rest and sleep</strong>.
+              You see it all on your phone.
             </p>
+            <div class="cta-block">
+              <a
+                class="cta"
+                href="https://tally.so/r/obq1Ne"
+                data-cta-location="hero"
+              >Be a founding member - it’s free</a>
+              <ul class="cta-perks">
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Free for 4 weeks
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Collar on loan
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  3-minute application
+                </li>
+              </ul>
+            </div>
+            <div class="hero-spots">
+              <img
+                src="assets/hero-collar.png?v=1"
+                alt=""
+                width="240"
+                height="150"
+              />
+              <p>Only 100 spots. You wear it daily, and we check in once a week on WhatsApp.</p>
+            </div>
           </div>
+          <figure class="hero-visual">
+            <img
+              class="hero-dog"
+              src="assets/hero-dog.jpg?v=1"
+              alt="Beagle wearing a green smart collar"
+              width="1024"
+              height="576"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="hero-stat">
+              <p class="hero-stat-time">Yesterday, 10:04 AM</p>
+              <p class="hero-stat-main">2.3 km walked</p>
+              <p class="hero-stat-goal">42% of daily goal</p>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -82,10 +117,13 @@
 
       <section class="day">
         <div class="day-pin">
-          <h2>
-            That was one moment.
-            <span>Here’s a full day.</span>
-          </h2>
+          <div class="day-intro">
+            <h2>
+              One dog.
+              <span>One full day.</span>
+            </h2>
+            <p>Here is what Petraky saw, moment by moment.</p>
+          </div>
           <div class="day-viewport">
             <div class="day-scroller">
           <article class="day-card">
@@ -289,6 +327,33 @@
           </article>
             </div>
           </div>
+          <div class="cta-block">
+            <a
+              class="cta"
+              href="https://tally.so/r/obq1Ne"
+              data-cta-location="day"
+            >Be a founding member - it’s free</a>
+            <ul class="cta-perks">
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Free for 4 weeks
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Collar on loan
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                3-minute application
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -421,11 +486,27 @@
               class="cta"
               href="https://tally.so/r/obq1Ne"
               data-cta-location="founding"
-            >Be a founding member</a>
-            <p class="cta-note">
-              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
-              Limited to 100 dog parents
-            </p>
+            >Be a founding member - it’s free</a>
+            <ul class="cta-perks">
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Free for 4 weeks
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Collar on loan
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                3-minute application
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -453,11 +534,27 @@
               class="cta"
               href="https://tally.so/r/obq1Ne"
               data-cta-location="note"
-            >Be a founding member</a>
-            <p class="cta-note">
-              <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
-              Limited to 100 dog parents
-            </p>
+            >Be a founding member - it’s free</a>
+            <ul class="cta-perks">
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Free for 4 weeks
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Collar on loan
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                3-minute application
+              </li>
+            </ul>
           </div>
         </div>
         <aside class="note-card">
@@ -503,11 +600,27 @@
             class="cta"
             href="https://tally.so/r/obq1Ne"
             data-cta-location="note"
-          >Be a founding member</a>
-          <p class="cta-note">
-            <img src="assets/clock.svg?v=1" alt="" width="16" height="16" loading="lazy" decoding="async" />
-            Limited to 100 dog parents
-          </p>
+          >Be a founding member - it’s free</a>
+          <ul class="cta-perks">
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Free for 4 weeks
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Collar on loan
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.2 8.2 6.4 11.3 12.8 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              3-minute application
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -675,7 +788,7 @@
       </footer>
     </main>
 
-    <script type="module" src="src/main.js?v=92"></script>
+    <script type="module" src="src/main.js?v=94"></script>
     <script async src="https://tally.so/widgets/embed.js"></script>
   </body>
 </html>
