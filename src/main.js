@@ -567,7 +567,7 @@ function initHeroCarousel() {
   if (!visual || !track || !slides.length) return;
 
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const interval = 5000;
+  const interval = 3500;
   let index = 0;
   let timer = 0;
 
